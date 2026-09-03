@@ -2,6 +2,12 @@
 # -- install.sh - install ESL-Studio Python packages.
 
 _version={version}
+_silent=false
+
+case "$1" in --silent|-s|--quiet|-q)
+    _silent=true
+    ;;
+esac
 
 _thisDir=`dirname "$0"`
 which realpath > /dev/null 2>&1
@@ -60,7 +66,7 @@ if [ $? -eq 0 ]; then
 fi
 
 # -- Say if wxPython not installed
-if [ -z "$_wxPython" ]; then
+if [ $_silent = false -a -z "$_wxPython" ]; then
     echo wxPython 4.2.0 or above is not installed for $_PYTHON.
     echo We recommend you break here and install it before re-invoking this install script.
     echo
@@ -73,14 +79,14 @@ if [ -z "$_wxPython" ]; then
     echo If you continue here the script will try to use pip to install wxPython directly.
     echo -n Do you want to continue right away? [y/N]
     read _response
-    if [ "${_response:0:1}" != "y" ]; then
+    if [ "${_response:0:1}" != "y" -a "${_response:0:1}" != "Y" ]; then
         exit
     fi
 fi
 
 # -- Say if will install for this user or all users - unless in a virtual environment
 _idu=`id -u`
-if [ -z "$VIRTUAL_ENV" ]; then
+if [ $_silent = false -a -z "$VIRTUAL_ENV" ]; then
     if [ $_idu -ne 0 ]
     then
         echo Installation will be for this current user - not invoked with superuser privileges
@@ -89,7 +95,7 @@ if [ -z "$VIRTUAL_ENV" ]; then
     fi
     echo -n Do you want to continue installation? [y/N]
     read _response
-    if [ "${_response:0:1}" != "y" ]; then
+    if [ "${_response:0:1}" != "y" -a "${_response:0:1}" != "Y" ]; then
         exit 125 #Operation canceled
     fi
 fi
@@ -138,13 +144,19 @@ fi
 which xdg-desktop-menu > /dev/null 2>&1
 if [ $? -eq 0 ]; then
     if [ -z "$VIRTUAL_ENV" ]; then
-        if [ $_idu -eq 0 ]; then
-            echo -n Do you want to setup a desktop applications menu entry? [y/N]
-        else
-            echo -n Do you want to setup a desktop applications menu entry and short-cut icon for this user? [y/N]
+        _do_desktop=true
+        if [ $_silent = false ]; then
+            if [ $_idu -eq 0 ]; then
+                echo -n Do you want to setup a desktop applications menu entry? [y/N]
+            else
+                echo -n Do you want to setup a desktop applications menu entry and short-cut icon for this user? [y/N]
+            fi
+            read _response
+            if [ "${_response:0:1}" != "y" -a "${_response:0:1}" != "Y" ]; then
+                _do_desktop=false
+            fi
         fi
-        read _response
-        if [ "${_response:0:1}" == "y" ]; then
+        if [ $_do_desktop = true ]; then
             xdg-desktop-menu install ./bin/ESL-Studio.desktop
             if [ $_idu -ne 0 ]; then
                 xdg-desktop-icon install ./bin/ESL-Studio.desktop
