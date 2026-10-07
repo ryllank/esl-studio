@@ -79,7 +79,7 @@ class SetupInfoData(object):
                         esl + " -"+trans+" {AppBase}"+extra+" && " +
                         esl + " -"+trans+"l {AppBase}"+extra)
                     if self.addnlLinkObjs:
-                        command += self.addnlLinkObjs
+                        command += " " + self.addnlLinkObjs
         return command
 
     def runCommand(self):
