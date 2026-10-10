@@ -8,10 +8,13 @@ set project_dir=%script_dir%..
 echo -- Look for NSIS installation - on \Program Files (x86)\NSIS.
 set _NSIS=%ProgramFiles(x86)%\NSIS\makensis.exe
 if exist "%_NSIS%" goto :end_nsis_exist
-	echo -- NSIS not available - can't find %_NSIS%.
-	set _NSIS=
-	set retcode=2
-	goto :skip_to_end
+	echo -- Look for NSIS installation - on \Program Files\NSIS.
+	set _NSIS=%ProgramFiles%\NSIS\makensis.exe
+	if exist "%_NSIS%" goto :end_nsis_exist
+		echo -- NSIS not available - can't find %_NSIS%.
+		set _NSIS=
+		set retcode=2
+		goto :skip_to_end
 :end_nsis_exist
 
 echo -- Get the version from file.
@@ -22,6 +25,8 @@ set retcode=%ERRORLEVEL%
 if %retcode% NEQ 0 echo Failed to get version from file - retcode=%retcode%
 if %retcode% NEQ 0 goto :skip_to_end
 
+echo -- Version is %version%
+
 set exe_name=esl_studio-%version%
 
 set dist_exe_dir=%project_dir%\dist_exe
@@ -31,6 +36,7 @@ if not exist %dist_exe_dir%\%exe_name%.exe (
     goto :skip_to_end
 )
 if exist %dist_exe_dir%\esl_studio.exe del %dist_exe_dir%\esl_studio.exe
+echo -- Copy the %dist_exe_dir%\exe_name.exe esl_studio.exe
 copy %dist_exe_dir%\%exe_name%.exe %dist_exe_dir%\esl_studio.exe
 
 set dist_setup_dir=%project_dir%\dist_setup
@@ -43,7 +49,10 @@ mkdir %build_setup_dir%\bin
 mkdir %build_setup_dir%\docs
 mkdir %build_setup_dir%\examples
 
+echo -- Copy the %dist_exe_dir%\esl_studio.exe build_setup_dir%\bin
 copy %dist_exe_dir%\esl_studio.exe %build_setup_dir%\bin\esl_studio.exe
+
+echo -- Copy the %project_dir%\docs and %project_dir%\examples
 copy %project_dir%\docs\install\readme.txt %build_setup_dir%\docs\readme.txt
 copy %project_dir%\docs\install\licence.txt %build_setup_dir%\docs\licence.txt
 copy %project_dir%\examples\*.eslstudio %build_setup_dir%\examples
@@ -99,4 +108,3 @@ if exist %dist_exe_dir%\esl_studio.exe del %dist_exe_dir%\esl_studio.exe
 
 :skip_to_end
 if %retcode% NEQ 0 exit /b %retcode%
-
