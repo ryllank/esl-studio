@@ -104,7 +104,6 @@ This section covers the ESL-Studio standard menubar menus with their menu items.
 | Menu label					| Operation |
 | --- 							| --- |
 | ESL-Studio Help...			| Displays the ESL-Studio web-pages (website). |
-| ESL Help...					| Displays the ESL Help file (installed locally). |
 | ESL Documents...				| Displays the ESL Documents (ESL Software website). |
 | Check ESL-Studio Updates...	| Checks ESL Software for any updates to this version of ESL-Studio. |
 | Check ESL Updates...			| Checks ESL Software for any updates to the current version of ESL. |

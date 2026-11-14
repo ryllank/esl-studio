@@ -105,9 +105,9 @@
 			<command name="Show ESL-Studio Help" procedure="ShowHelp" browse="true">Displays the ESL-Studio web-pages (website)
 				<info help="%ESL_STUDIO_URL%"/>
 			</command>
-			<command name="Show ESL Help" procedure="ShowHelp" browse="true">Displays the ESL Help file (installed locally)
+			<!--command name="Show ESL Help" procedure="ShowHelp" browse="true">Displays the ESL Help file (installed locally)
 				<info help="$ESLDIR/help/esl.html"/>
-			</command>
+			</command-->
 			<command name="Show ESL Documents" procedure="ShowHelp" browse="true">Displays the ESL Documents (ESL Software website)
 				<info help="%ESL_SOFTWARE_URL%/documents/"/>
 			</command>

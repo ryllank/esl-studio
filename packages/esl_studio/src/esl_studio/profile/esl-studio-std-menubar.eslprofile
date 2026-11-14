@@ -90,7 +90,7 @@
 			</menu>
 			<menu text="&amp;Help">
 				<item command="Show ESL-Studio Help" text="ESL-Studio &amp;Help..."/>
-				<item command="Show ESL Help" text="&amp;ESL Help..."/>
+				<!--item command="Show ESL Help" text="&amp;ESL Help..."/-->
 				<item command="Show ESL Documents" text="ESL &amp;Documents..."/>
 				<separator />
 				<item command="Check ESL-Studio Updates" text="Check ESL-Studio &amp;Updates..."/>
