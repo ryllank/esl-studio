@@ -30,6 +30,7 @@ nav:
     - View and Simulation Entity Properties: guides/properties.md
     - ESL-SEC - Simulation Execution Control: guides/esl-sec.md
     - ESL-Displays - Post Run Analysis: guides/esl-displays.md
+    - ESL Plotting Programs: guides/plotting.md
     # - Settings and Profile: guides/settings.md
 
 markdown_extensions:
