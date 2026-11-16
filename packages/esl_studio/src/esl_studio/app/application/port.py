@@ -612,9 +612,10 @@ class Port(object):
                               (len(inspect.stack()), self.entityPortId(), len(portDependencies), str(portDependencies)))
                     for entityPortId in portDependencies:
                         otherEntity, otherPort = Port.getEntityAndPort(diagramInfo, entityPortId)
-                        dimensionsData = otherPort.collectPortsToResolve(
-                            entityPortsConnectionsDict=entityPortsConnectionsDict,
-                            portResolveDimensionsDict=portResolveDimensionsDict, debugging=debugging)
+                        if otherPort is not None:
+                            dimensionsData = otherPort.collectPortsToResolve(
+                                entityPortsConnectionsDict=entityPortsConnectionsDict,
+                                portResolveDimensionsDict=portResolveDimensionsDict, debugging=debugging)
             else:
                 collectingPorts = False
         pass # end-while
@@ -642,22 +643,24 @@ class Port(object):
 
         for otherEntityPortId in portResolveDimensionsData.connectedPorts:
             otherPortResolveDimensionsData = portResolveDimensionsDict.get(otherEntityPortId)
-            if otherPortResolveDimensionsData.resolvedState in Port.GenericOrResolvedStates: # not conflicted or error
-                dependenciesDimensionsList.append(otherPortResolveDimensionsData.resolvedDimensions)
-            else:
-                if otherPortResolveDimensionsData.resolvedState in Port.BadResolvedStates:
-                    portResolveDimensionsData.resolvedState = "error"
-                    portResolveDimensionsData.resolvedDimensions = Port.ErrorDimensions
-                    rejectMsg = portResolveDimensionsData.resolvedRejectMsg
-                    if not rejectMsg:
-                        rejectMsg = "Failed to resolve resolved dimensions for %s" % entityPortId
-                    rejectMsg += (" - port %s resolved state %s " %
-                                  (otherEntityPortId, otherPortResolveDimensionsData.resolvedState))
-                    portResolveDimensionsData.resolvedRejectMsg = rejectMsg
-                    changed = True
-                else: # shouldn't have happened
-                    raise Exception("Unexpected resolved state \"%s\" for port-id %d" %
-                                    (otherPortResolveDimensionsData.resolvedState, otherEntityPortId))
+            if otherPortResolveDimensionsData is not None:
+                if otherPortResolveDimensionsData.resolvedState in Port.GenericOrResolvedStates: # not conflicted or error
+                    dependenciesDimensionsList.append(otherPortResolveDimensionsData.resolvedDimensions)
+                else:
+                    if otherPortResolveDimensionsData.resolvedState in Port.BadResolvedStates:
+                        portResolveDimensionsData.resolvedState = "error"
+                        portResolveDimensionsData.resolvedDimensions = Port.ErrorDimensions
+                        rejectMsg = portResolveDimensionsData.resolvedRejectMsg
+                        if not rejectMsg:
+                            rejectMsg = "Failed to resolve resolved dimensions for %s" % entityPortId
+                        rejectMsg += (" - port %s resolved state %s " %
+                                      (otherEntityPortId, otherPortResolveDimensionsData.resolvedState))
+                        portResolveDimensionsData.resolvedRejectMsg = rejectMsg
+                        changed = True
+                    else: # shouldn't have happened
+                        raise Exception("Unexpected resolved state \"%s\" for port-id %d" %
+                                        (otherPortResolveDimensionsData.resolvedState, otherEntityPortId))
+                    pass
                 pass
         pass # end for other dependencies
         if portResolveDimensionsData.resolvedState != "error" and len(dependenciesDimensionsList) > 0:
