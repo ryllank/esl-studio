@@ -23,6 +23,7 @@ nav:
   - Home:
     - ESL-Studio: index.md
     - Introduction: introduction.md
+    - Revision History: revision-history.md
   - User Guide:
     - Overview of ESL-Studio: guides/overview.md
     - ESL-Studio Standard Menus: guides/std-menus.md
