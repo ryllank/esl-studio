@@ -131,7 +131,7 @@ fi
 # -- Make esl-studio launch command
 echo "#!/usr/bin/sh" > ./bin/esl-studio
 echo "$_PYTHON $_thisDir/bin/esl-studio.pyw \$*" >> ./bin/esl-studio
-chmod a+x ./bin/esl-studio
+chmod a+rx ./bin/esl-studio
 
 # -- Edit a .desktop file with installation path (unless already there)
 grep -q "Exec=$_thisDir/bin/esl-studio" ./bin/ESL-Studio.desktop
