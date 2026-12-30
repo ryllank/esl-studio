@@ -13,11 +13,17 @@ use_directory_urls: false
 
 theme:
   name: readthedocs
+  custom_dir: webpages/overrides
   logo: img/ESL-Studio-logo.png
   highlightjs: false
+  
+extra:
+  section_copyrights:
+    tutorial: Copyright (c) 2025 J G Pearce<br>Copyright (c) 2026 Ryllan J E Kraft
 
 extra_css:
   - extra/extra.css
+  - extra/tutorial.css
 
 nav:
   - Home:
@@ -33,13 +39,22 @@ nav:
     - ESL-Displays - Post Run Analysis: guides/esl-displays.md
     - ESL Plotting Programs: guides/plotting.md
     # - Settings and Profile: guides/settings.md
+  - Tutorial:
+    - Introduction: tutorial/tutorial-01.md
+    - A Simple Example: tutorial/tutorial-02.md
+    - Extending the Example - Graphical Submodels: tutorial/tutorial-03.md
+    - Extending the Example - Textual Submodels: tutorial/tutorial-04.md
+    - The ESL Language: tutorial/tutorial-05.md
+    - A Case Study: tutorial/tutorial-06.md
+    - Advanced Features: tutorial/tutorial-07.md
 
 markdown_extensions:
   - attr_list
   - toc
   - admonition
   - def_list
-
+  - fenced_code
+  - md_in_html
 
 site_dir: ../dist_webpages/esl-studio
 

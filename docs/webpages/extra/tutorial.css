@@ -1,0 +1,19 @@
+
+.tutorial pre code { 
+  background: #e8e8e8;
+  border: 1px solid #c0c0c0;
+}
+.tutorial code { 
+  background: #e8e8e8;
+  border: 0;
+}
+span.darker { 
+  background: #d0d0d0;
+  padding: 2px 0px 2px 0px;
+}
+td.code {
+  background-color: #e8e8e8 !important;
+  font-family:SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,Courier,monospace;
+  font-size: 12px !important;
+  font-weight: 600;
+}
